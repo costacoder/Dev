@@ -1,3 +1,17 @@
+<script setup>
+import { openPrivacyPreferences, trackWhatsAppClick } from '@/utils/metaTracking'
+
+const onFooterWhatsAppClick = () => {
+  trackWhatsAppClick({
+    contentName: 'WhatsApp - Rodapé',
+    contentCategory: 'geral',
+    serviceType: 'contato_direto',
+    audienceSegment: 'geral',
+    buttonLocation: 'footer',
+  })
+}
+</script>
+
 <template>
   <footer class="site-footer">
     <div class="wrap">
@@ -14,6 +28,7 @@
               class="footer-link"
               target="_blank"
               rel="noopener noreferrer"
+              @click="onFooterWhatsAppClick"
             >
               (16) 99374-1071
             </a>
@@ -25,10 +40,15 @@
         </div>
       </div>
 
-      <p class="footer-copy">
-        HSE ar condicionado, CNPJ 55.388.178/0001-43<br />
-        © {{ new Date().getFullYear() }} — Todos os direitos reservados
-      </p>
+      <div class="footer-copy">
+        <p>HSE ar condicionado, CNPJ 55.388.178/0001-43</p>
+        <div class="footer-meta-row">
+          <span>© {{ new Date().getFullYear() }} — Todos os direitos reservados</span>
+          <button type="button" class="footer-privacy-btn" @click="openPrivacyPreferences">
+            Privacidade e cookies
+          </button>
+        </div>
+      </div>
     </div>
   </footer>
 </template>

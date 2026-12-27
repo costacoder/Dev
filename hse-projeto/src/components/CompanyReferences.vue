@@ -1,3 +1,17 @@
+<script setup>
+import { trackWhatsAppClick } from '@/utils/metaTracking'
+
+const onPmocClick = () => {
+  trackWhatsAppClick({
+    contentName: 'PMOC - Empresas',
+    contentCategory: 'empresas',
+    serviceType: 'pmoc',
+    audienceSegment: 'empresas',
+    buttonLocation: 'ambientes_pmoc',
+  })
+}
+</script>
+
 <template>
   <section class="sec" id="ambientes">
     <div class="wrap">
@@ -43,6 +57,7 @@
           href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Gostaria%20de%20entender%20melhor%20sobre%20a%20implanta%C3%A7%C3%A3o%20do%20PMOC%20na%20minha%20empresa."
           target="_blank"
           rel="noopener noreferrer"
+          @click="onPmocClick"
         >
           Adequar minha empresa
         </a>

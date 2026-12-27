@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { trackWhatsAppClick } from '@/utils/metaTracking'
 
 const menuDetails = ref(null)
 
@@ -7,6 +8,16 @@ const closeMenu = () => {
   if (menuDetails.value) {
     menuDetails.value.open = false
   }
+}
+
+const onBudgetClick = () => {
+  trackWhatsAppClick({
+    contentName: 'Orçamento - Cabeçalho',
+    contentCategory: 'geral',
+    serviceType: 'orcamento_geral',
+    audienceSegment: 'geral',
+    buttonLocation: 'header',
+  })
 }
 </script>
 
@@ -27,6 +38,7 @@ const closeMenu = () => {
         href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20um%20or%C3%A7amento."
         target="_blank"
         rel="noopener noreferrer"
+        @click="onBudgetClick"
       >
         Orçamento
       </a>

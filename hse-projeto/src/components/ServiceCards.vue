@@ -1,3 +1,37 @@
+<script setup>
+import { trackWhatsAppClick } from '@/utils/metaTracking'
+
+const onHigienizacaoClick = () => {
+  trackWhatsAppClick({
+    contentName: 'Higienização',
+    contentCategory: 'residencial_comercial',
+    serviceType: 'higienizacao',
+    audienceSegment: 'residencial',
+    buttonLocation: 'servicos',
+  })
+}
+
+const onServicoTecnicoClick = () => {
+  trackWhatsAppClick({
+    contentName: 'Serviço Técnico',
+    contentCategory: 'residencial_comercial',
+    serviceType: 'servico_tecnico',
+    audienceSegment: 'residencial_comercial',
+    buttonLocation: 'servicos',
+  })
+}
+
+const onEngenhariaClick = () => {
+  trackWhatsAppClick({
+    contentName: 'Engenharia / Projeto',
+    contentCategory: 'empresas_obras',
+    serviceType: 'engenharia',
+    audienceSegment: 'empresas',
+    buttonLocation: 'servicos',
+  })
+}
+</script>
+
 <template>
   <section class="sec sec-branca" id="servicos">
     <div class="wrap">
@@ -18,6 +52,7 @@
             href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20higieniza%C3%A7%C3%A3o%20de%20ar-condicionado."
             target="_blank"
             rel="noopener noreferrer"
+            @click="onHigienizacaoClick"
           >
             Pedir higienização
           </a>
@@ -38,6 +73,7 @@
             href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Preciso%20de%20servi%C3%A7o%20t%C3%A9cnico%20(instala%C3%A7%C3%A3o%2C%20manuten%C3%A7%C3%A3o%20ou%20conserto)."
             target="_blank"
             rel="noopener noreferrer"
+            @click="onServicoTecnicoClick"
           >
             Pedir serviço técnico
           </a>
@@ -57,6 +93,7 @@
             href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Quero%20falar%20sobre%20um%20projeto%20de%20climatiza%C3%A7%C3%A3o."
             target="_blank"
             rel="noopener noreferrer"
+            @click="onEngenhariaClick"
           >
             Falar sobre um projeto
           </a>

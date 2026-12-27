@@ -1,7 +1,24 @@
 <script setup>
+import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import TheHeader from '@/components/TheHeader.vue'
 import TheFooter from '@/components/TheFooter.vue'
+import CookieBanner from '@/components/CookieBanner.vue'
+import { initTrackingIfConsented, trackWhatsAppClick } from '@/utils/metaTracking'
+
+const onFloatingWhatsAppClick = () => {
+  trackWhatsAppClick({
+    contentName: 'WhatsApp - Botão Flutuante',
+    contentCategory: 'geral',
+    serviceType: 'higienizacao_flutuante',
+    audienceSegment: 'geral',
+    buttonLocation: 'floating_whatsapp',
+  })
+}
+
+onMounted(() => {
+  initTrackingIfConsented()
+})
 </script>
 
 <template>
@@ -22,12 +39,15 @@ import TheFooter from '@/components/TheFooter.vue'
 
   <TheFooter />
 
+  <CookieBanner />
+
   <a
     class="zap"
     aria-label="Falar no WhatsApp"
     href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20ar-condicionado."
     target="_blank"
     rel="noopener noreferrer"
+    @click="onFloatingWhatsAppClick"
   >
     <svg aria-hidden="true"><use href="#wa" /></svg>
   </a>
