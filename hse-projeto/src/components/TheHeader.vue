@@ -1,125 +1,50 @@
-<template>
-  <v-app-bar
-    flat
-    class="text-primary floating-header"
-    color="white"
-    height="72"
-    scroll-behavior="hide"
-    scroll-threshold="150"
-  >
-    <v-container class="d-flex align-center pa-0 fill-height">
-      <a href="#" class="d-flex align-center text-decoration-none ml-4 ml-md-0">
-        <v-img src="/logo-hse-small.png" alt="Logo HSE Climatização" class="logo-img" contain />
-      </a>
-      <v-spacer />
-
-      <!-- Nav desktop -->
-      <div class="d-none d-lg-flex align-center">
-        <v-btn
-          v-for="item in menuItems"
-          :key="item.id"
-          variant="text"
-          class="font-weight-bold"
-          @click="scrollTo(item.id)"
-        >
-          {{ item.title }}
-        </v-btn>
-        <v-btn
-          color="accent"
-          prepend-icon="mdi-whatsapp"
-          class="ml-4 text-white font-weight-bold"
-          rounded="xl"
-          variant="flat"
-          :href="`https://wa.me/${telefone}?text=${mensagemOrcamento}`"
-          target="_blank"
-        >
-          Orçamento
-        </v-btn>
-      </div>
-
-      <!-- Botão hamburger mobile -->
-      <v-btn
-        icon="mdi-menu"
-        class="d-lg-none mr-2"
-        color="primary"
-        @click="$emit('toggle-drawer')"
-      />
-    </v-container>
-  </v-app-bar>
-</template>
-
 <script setup>
-const telefone = '5516993741071'
-const mensagemOrcamento = encodeURIComponent(
-  'Olá! Vi o site de vocês e gostaria de solicitar um orçamento para manutenção de ar-condicionado.',
-)
+import { ref } from 'vue'
 
-const menuItems = [
-  { title: 'Benefícios', id: 'porque-contratar' },
-  //{ title: 'Sobre a HSE', id: 'porque-hse' },
-  { title: 'Referências', id: 'referencias' },
-  { title: 'A Empresa', id: 'sobre-empresa' },
-]
+const menuDetails = ref(null)
 
-const scrollTo = (id) => {
-  const el = document.getElementById(id)
-  if (el) {
-    const offset = 100
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset
-    window.scrollTo({ top, behavior: 'smooth' })
+const closeMenu = () => {
+  if (menuDetails.value) {
+    menuDetails.value.open = false
   }
 }
 </script>
 
-<style scoped>
-.floating-header {
-  width: calc(100% - 32px) !important;
-  left: 16px !important;
-  right: 16px !important;
-  top: 16px !important;
-  margin: 0 auto;
-  position: fixed !important;
-  z-index: 1000;
-  border-radius: 16px !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
-  border: none !important;
-}
-/* 📱 MOBILE */
-@media (max-width: 599px) {
-  .logo-img {
-    width: 130px;
-    margin-left: 8px;
-  }
-  .v-container {
-    padding: 0 8px !important;
-  }
-}
-/* TABLETS */
-@media (min-width: 600px) and (max-width: 1024px) {
-  .v-container {
-    padding: 0 16px !important;
-    max-width: 100% !important;
-  }
-  .logo-img {
-    width: 150px;
-  }
-}
-/* 💻 DESKTOP */
-@media (min-width: 1025px) {
-  .v-container {
-    max-width: 1200px !important;
-    padding: 0 32px !important;
-  }
-  .logo-img {
-    width: 180px;
-  }
-}
-.logo-img {
-  transition: width 0.3s ease;
-  display: flex;
-  align-items: center;
-}
-</style>
+<template>
+  <header class="top">
+    <a href="#inicio">
+      <img src="/logo-hse-small.png" alt="HSE ar condicionado" />
+    </a>
+
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#ambientes">Ambientes</a>
+      <a href="#empresa">A Empresa</a>
+      <a
+        class="btn"
+        href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20um%20or%C3%A7amento."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Orçamento
+      </a>
+    </nav>
+
+    <details ref="menuDetails" class="menu">
+      <summary aria-label="Abrir menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </summary>
+      <div>
+        <a href="#servicos" @click="closeMenu">Serviços</a>
+        <a href="#beneficios" @click="closeMenu">Benefícios</a>
+        <a href="#avaliacoes" @click="closeMenu">Avaliações</a>
+        <a href="#ambientes" @click="closeMenu">Ambientes</a>
+        <a href="#empresa" @click="closeMenu">A Empresa</a>
+      </div>
+    </details>
+  </header>
+</template>

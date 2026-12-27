@@ -1,112 +1,34 @@
 <script setup>
-import { ref } from 'vue'
 import { RouterView } from 'vue-router'
 import TheHeader from '@/components/TheHeader.vue'
 import TheFooter from '@/components/TheFooter.vue'
-
-const drawer = ref(false)
-
-const telefone = '5516993741071'
-const mensagemWhatsPadrao = encodeURIComponent(
-  'Olá! Vi o site de vocês e gostaria de solicitar um orçamento para limpeza de ar-condicionado.',
-)
-
-const menuItems = [
-  { title: 'Início', icon: 'mdi-home', to: '#' },
-  { title: 'Benefícios', icon: 'mdi-help-circle-outline', to: '#porque-contratar' },
-  { title: 'Sobre a HSE', icon: 'mdi-shield-check', to: '#porque-hse' },
-  { title: 'Referências', icon: 'mdi-star-outline', to: '#referencias' },
-  { title: 'A Empresa', icon: 'mdi-office-building', to: '#sobre-empresa' },
-]
 </script>
 
 <template>
-  <v-app>
-    <v-navigation-drawer
-      v-model="drawer"
-      temporary
-      location="right"
-      class="custom-drawer"
-      width="280"
-      touchless
-    >
-      <div class="d-flex justify-end pa-2">
-        <v-btn icon="mdi-close" variant="text" color="primary" @click="drawer = false"></v-btn>
-      </div>
-      <div class="px-3 pb-5 d-flex justify-center">
-        <v-img src="/src/assets/logo-hse-small.png" alt="Logo HSE" width="130" contain />
-      </div>
-      <v-divider class="mx-4"></v-divider>
-      <v-list nav class="pa-4">
-        <v-list-item
-          v-for="item in menuItems"
-          :key="item.title"
-          :href="item.to"
-          @click="drawer = false"
-          class="mb-2 py-3 custom-item"
-        >
-          <template v-slot:prepend>
-            <v-icon :icon="item.icon" color="primary" size="26"></v-icon>
-          </template>
-          <v-list-item-title class="text-primary font-weight-bold">
-            {{ item.title }}
-          </v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-navigation-drawer>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path
+        fill="currentColor"
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.300-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.7 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.3z"
+      />
+    </symbol>
+  </svg>
 
-    <TheHeader v-if="!drawer" @toggle-drawer="drawer = !drawer" />
+  <TheHeader />
 
-    <v-main>
-      <router-view />
-      <TheFooter />
-    </v-main>
+  <main>
+    <RouterView />
+  </main>
 
-    <v-btn
-      v-if="!drawer"
-      icon="mdi-whatsapp"
-      color="#25D366"
-      size="x-large"
-      position="fixed"
-      location="bottom right"
-      class="ma-6 z-index-top"
-      elevation="8"
-      :href="'https://wa.me/' + telefone + '?text=' + mensagemWhatsPadrao"
-      target="_blank"
-    >
-      <v-icon size="35" color="white">mdi-whatsapp</v-icon>
-    </v-btn>
-  </v-app>
+  <TheFooter />
+
+  <a
+    class="zap"
+    aria-label="Falar no WhatsApp"
+    href="https://wa.me/5516993741071?text=Ol%C3%A1!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20limpeza%20de%20ar-condicionado."
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <svg aria-hidden="true"><use href="#wa" /></svg>
+  </a>
 </template>
-
-<style>
-.custom-drawer {
-  height: auto !important;
-  max-height: fit-content !important;
-  top: 16px !important;
-  right: 16px !important;
-  border-radius: 24px !important;
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
-  border: none !important;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  visibility: visible !important;
-}
-.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
-  transform: translateX(130%) !important;
-  display: none !important;
-}
-.v-navigation-drawer--active {
-  display: block !important;
-}
-.custom-item {
-  border-radius: 12px !important;
-}
-.z-index-top {
-  z-index: 9999 !important;
-}
-html {
-  scroll-behavior: smooth;
-}
-</style>
